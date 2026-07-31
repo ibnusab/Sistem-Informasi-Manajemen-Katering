@@ -1,0 +1,268 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Riwayat & Tracking Pesanan</h1>
+      <p class="text-sm text-slate-500 mt-1">Pantau status pengiriman katering dan kelola pembayaran transaksi Anda</p>
+    </div>
+
+    <!-- Status Filter Tabs -->
+    <div class="flex overflow-x-auto gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-sm mb-8 custom-scrollbar">
+      @for (status of ['Semua', 'Menunggu Pembayaran', 'Menunggu Verifikasi', 'Diproses', 'Sedang Dikirim', 'Selesai', 'Dibatalkan']; track status) {
+        <button 
+          (click)="activeStatusFilter.set($any(status))" 
+          [class]="activeStatusFilter() === status ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" 
+          class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition"
+        >
+          {{ status }}
+        </button>
+      }
+    </div>
+
+    <!-- Order List -->
+    @if (userOrders().length > 0) {
+      <div class="space-y-6">
+        @for (order of userOrders(); track order.id) {
+          <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+              <div>
+                <span class="text-xs font-bold text-slate-400 block uppercase">No. Invoice</span>
+                <span class="text-base font-extrabold text-slate-900">{{ order.invoice }}</span>
+                <span class="text-xs text-slate-500 block mt-0.5">Dibuat: {{ order.created_at }}</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span [class]="getStatusClass(order.status)" class="px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-xs">
+                  {{ order.status }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Details Info -->
+            <div class="py-4 grid sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <span class="text-slate-400 font-bold block">Jadwal Pengiriman</span>
+                <span class="text-slate-800 font-bold">{{ order.delivery_date }} - Jam {{ order.delivery_time }}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-bold block">Alamat Tiba</span>
+                <span class="text-slate-800 line-clamp-1">{{ order.address }}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-bold block">Total Tagihan</span>
+                <span class="text-base font-extrabold text-orange-600">Rp {{ order.total | number:'1.0-0' }}</span>
+              </div>
+            </div>
+
+            <!-- Menu items snippet -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 mb-4 space-y-2">
+              @for (detail of order.order_details; track detail.id) {
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-slate-800">&bull; {{ detail.menu?.name || 'Menu Katering' }} (x{{ detail.qty }})</span>
+                  <span class="text-slate-600">Rp {{ detail.subtotal | number:'1.0-0' }}</span>
+                </div>
+              }
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="flex items-center gap-2">
+                <button (click)="selectedOrderForDetail.set(order)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1">
+                  <mat-icon class="text-sm">visibility</mat-icon>
+                  <span>Detail Order</span>
+                </button>
+                <button (click)="openInvoiceModal(order)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1">
+                  <mat-icon class="text-sm">print</mat-icon>
+                  <span>Cetak Invoice</span>
+                </button>
+              </div>
+
+              @if (order.status === 'Menunggu Pembayaran') {
+                <button (click)="openPaymentModal(order)" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md shadow-orange-600/20 transition flex items-center gap-1.5">
+                  <mat-icon class="text-base">cloud_upload</mat-icon>
+                  <span>Upload Bukti Transfer</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-md mx-auto my-12">
+        <mat-icon class="text-5xl text-slate-300 mb-2">assignment_late</mat-icon>
+        <h3 class="text-lg font-bold text-slate-900">Belum Ada Pesanan</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-4">Anda belum memiliki riwayat transaksi katering dengan status ini.</p>
+        <a routerLink="/menu" class="px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs shadow">Pesan Menu Katering</a>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Modal Detail Order -->
+@if (selectedOrderForDetail(); as detailOrder) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold text-orange-600 uppercase">Rincian Lengkap Pesanan</span>
+          <h2 class="text-xl font-extrabold text-slate-900">{{ detailOrder.invoice }}</h2>
+        </div>
+        <button (click)="selectedOrderForDetail.set(null)" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <span class="text-slate-400 font-bold block">Pemesan</span>
+          <span class="text-slate-900 font-bold">{{ detailOrder.user?.name }} ({{ detailOrder.phone }})</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold block">Status Order</span>
+          <span [class]="getStatusClass(detailOrder.status)" class="px-2.5 py-0.5 rounded-full font-bold inline-block mt-0.5">
+            {{ detailOrder.status }}
+          </span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold block">Jadwal Pengiriman</span>
+          <span class="text-slate-900 font-bold">{{ detailOrder.delivery_date }} - Jam {{ detailOrder.delivery_time }}</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold block">Alamat Pengiriman</span>
+          <span class="text-slate-900 font-medium">{{ detailOrder.address }}</span>
+        </div>
+        @if (detailOrder.note) {
+          <div class="sm:col-span-2 pt-2 border-t border-slate-200">
+            <span class="text-slate-400 font-bold block">Catatan Khusus:</span>
+            <span class="text-slate-700 italic">"{{ detailOrder.note }}"</span>
+          </div>
+        }
+      </div>
+
+      <!-- Item List Table -->
+      <div>
+        <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-2">Item Menu Dipesan</h4>
+        <div class="border rounded-2xl overflow-hidden divide-y divide-slate-100 text-xs">
+          @for (item of detailOrder.order_details; track item.id) {
+            <div class="p-3.5 flex justify-between items-center bg-white">
+              <div>
+                <span class="font-bold text-slate-900 block">{{ item.menu?.name }}</span>
+                <span class="text-slate-500">{{ item.qty }} x Rp {{ item.price | number:'1.0-0' }}</span>
+              </div>
+              <span class="font-bold text-slate-900">Rp {{ item.subtotal | number:'1.0-0' }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+        <span class="text-sm font-bold text-slate-700">Total Pembayaran</span>
+        <span class="text-2xl font-extrabold text-orange-600">Rp {{ detailOrder.total | number:'1.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal Upload Payment Proof -->
+@if (selectedOrderForPayment(); as payOrder) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold text-orange-600 uppercase">Upload Bukti Transfer</span>
+          <h2 class="text-lg font-bold text-slate-900">{{ payOrder.invoice }}</h2>
+        </div>
+        <button (click)="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Metode Pembayaran</span>
+          <select [(ngModel)]="paymentMethod" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-800 outline-none">
+            <option value="Transfer Bank BCA">BCA - 8800112233 (a.n. SIM Katering)</option>
+            <option value="Transfer Bank Mandiri">Mandiri - 137000998877 (a.n. SIM Katering)</option>
+            <option value="Transfer Bank BRI">BRI - 020601002233 (a.n. SIM Katering)</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">URL / File Bukti Transfer</span>
+          <input type="text" [(ngModel)]="proofUrl" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none" placeholder="https://...">
+          <span class="text-[10px] text-slate-400 mt-1 block">Foto struk/bukti transfer dari m-banking Anda.</span>
+        </div>
+
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-[11px] leading-relaxed">
+          <strong>Perhatian:</strong> Pastikan nominal transfer sesuai dengan total tagihan <strong>Rp {{ payOrder.total | number:'1.0-0' }}</strong> agar verifikasi otomatis berjalan lancar.
+        </div>
+
+        <button (click)="submitPayment()" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md shadow-orange-600/20 transition">
+          Kirim Bukti Pembayaran
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal Cetak Invoice -->
+@if (selectedOrderForInvoice(); as invOrder) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-8 border border-slate-200 shadow-2xl space-y-6 text-slate-900">
+      <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-orange-600">INVOICE KATERING</h2>
+          <span class="text-xs font-mono font-bold text-slate-800">{{ invOrder.invoice }}</span>
+        </div>
+        <div class="text-right text-xs">
+          <span class="font-bold text-slate-900 block">SIM KATEring Corp</span>
+          <span class="text-slate-500">Tanggal: {{ invOrder.created_at }}</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-xl">
+        <div>
+          <span class="font-bold text-slate-400 block uppercase">Kepada Pemesan:</span>
+          <span class="font-bold text-slate-900 block">{{ invOrder.user?.name }}</span>
+          <span class="text-slate-600">{{ invOrder.phone }}</span>
+        </div>
+        <div>
+          <span class="font-bold text-slate-400 block uppercase">Alamat Tiba:</span>
+          <span class="text-slate-800">{{ invOrder.address }}</span>
+        </div>
+      </div>
+
+      <table class="w-full text-xs text-left">
+        <thead>
+          <tr class="border-b font-bold uppercase text-slate-500">
+            <th class="py-2">Menu</th>
+            <th class="py-2 text-center">Qty</th>
+            <th class="py-2 text-right">Harga</th>
+            <th class="py-2 text-right">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (d of invOrder.order_details; track d.id) {
+            <tr>
+              <td class="py-2 font-bold">{{ d.menu?.name }}</td>
+              <td class="py-2 text-center">{{ d.qty }}</td>
+              <td class="py-2 text-right">Rp {{ d.price | number:'1.0-0' }}</td>
+              <td class="py-2 text-right font-bold">Rp {{ d.subtotal | number:'1.0-0' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="border-t border-slate-200 pt-4 flex justify-between items-center">
+        <span class="text-xs font-bold uppercase text-slate-500">Grand Total Tagihan</span>
+        <span class="text-xl font-extrabold text-orange-600">Rp {{ invOrder.total | number:'1.0-0' }}</span>
+      </div>
+
+      <div class="flex gap-3 justify-end pt-2">
+        <button (click)="closeInvoiceModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Tutup</button>
+        <button (click)="printInvoice()" class="px-5 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs shadow flex items-center gap-1">
+          <mat-icon class="text-sm">print</mat-icon> Cetak / Download PDF
+        </button>
+      </div>
+    </div>
+  </div>
+}

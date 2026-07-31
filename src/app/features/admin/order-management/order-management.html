@@ -1,0 +1,126 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Manajemen Pesanan Masuk</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Kelola seluruh transaksi, ubah status tahapan pengerjaan, dan cetak invoice katering</p>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" placeholder="Cari invoice atau pemesan..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none">
+        <mat-icon class="absolute left-3 top-3 text-slate-400 text-base">search</mat-icon>
+      </div>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="flex overflow-x-auto gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-xs custom-scrollbar">
+      @for (st of ['Semua', 'Menunggu Pembayaran', 'Menunggu Verifikasi', 'Diproses', 'Sedang Dikirim', 'Selesai', 'Dibatalkan']; track st) {
+        <button (click)="selectedStatusFilter.set($any(st))" [class]="selectedStatusFilter() === st ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition">
+          {{ st }}
+        </button>
+      }
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+              <th class="p-4">Invoice / Pemesan</th>
+              <th class="p-4">Jadwal Tiba</th>
+              <th class="p-4">Alamat Pengiriman</th>
+              <th class="p-4">Total Tagihan</th>
+              <th class="p-4">Ubah Status</th>
+              <th class="p-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800">
+            @for (o of filteredOrders(); track o.id) {
+              <tr class="hover:bg-slate-50 transition">
+                <td class="p-4">
+                  <span class="font-bold font-mono text-orange-600 block text-sm">{{ o.invoice }}</span>
+                  <span class="font-bold text-slate-900 block">{{ o.user?.name }} ({{ o.phone }})</span>
+                  <span class="text-slate-400 text-[10px]">{{ o.created_at }}</span>
+                </td>
+                <td class="p-4">
+                  <span class="font-bold text-slate-800 block">{{ o.delivery_date }}</span>
+                  <span class="text-slate-500 font-medium">Jam {{ o.delivery_time }}</span>
+                </td>
+                <td class="p-4 max-w-xs text-slate-600 truncate">
+                  {{ o.address }}
+                </td>
+                <td class="p-4 font-extrabold text-orange-600 text-sm">
+                  Rp {{ o.total | number:'1.0-0' }}
+                </td>
+                <td class="p-4">
+                  <select (change)="updateStatus(o.id, $event)" [value]="o.status" class="px-3 py-1.5 rounded-xl border border-slate-300 font-bold text-xs outline-none bg-white shadow-xs">
+                    <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                    <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                    <option value="Diproses">Diproses (Dapur)</option>
+                    <option value="Sedang Dikirim">Sedang Dikirim (Kurir)</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Dibatalkan">Dibatalkan</option>
+                  </select>
+                </td>
+                <td class="p-4 text-center">
+                  <div class="flex items-center justify-center gap-2">
+                    <button (click)="selectedOrder.set(o)" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Lihat Detail">
+                      <mat-icon class="text-base">visibility</mat-icon>
+                    </button>
+                    <button (click)="printInvoice(o)" class="p-2 rounded-lg bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white transition" title="Cetak Invoice">
+                      <mat-icon class="text-base">print</mat-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Order Detail / Invoice Print Preview -->
+@if (selectedOrder(); as ord) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold text-orange-600 uppercase">Detail Pesanan Admin</span>
+          <h2 class="text-xl font-bold text-slate-900">{{ ord.invoice }}</h2>
+        </div>
+        <button (click)="selectedOrder.set(null)" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-2xl">
+        <div><span class="font-bold text-slate-400 block uppercase">Pemesan:</span> <span class="font-bold text-slate-900">{{ ord.user?.name }} ({{ ord.phone }})</span></div>
+        <div><span class="font-bold text-slate-400 block uppercase">Jadwal Tiba:</span> <span class="font-bold text-slate-900">{{ ord.delivery_date }} {{ ord.delivery_time }}</span></div>
+        <div class="col-span-2"><span class="font-bold text-slate-400 block uppercase">Alamat:</span> <span class="text-slate-800">{{ ord.address }}</span></div>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <h4 class="font-bold text-slate-500 uppercase">Daftar Item Menu</h4>
+        <div class="border rounded-2xl overflow-hidden divide-y divide-slate-100">
+          @for (d of ord.order_details; track d.id) {
+            <div class="p-3 flex justify-between items-center">
+              <span>{{ d.menu?.name }} (x{{ d.qty }})</span>
+              <span class="font-bold">Rp {{ d.subtotal | number:'1.0-0' }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+        <span class="text-sm font-bold text-slate-700">Total Tagihan</span>
+        <span class="text-2xl font-extrabold text-orange-600">Rp {{ ord.total | number:'1.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Informasi Manajemen Katering",
+  "description": "Sistem Informasi Manajemen Katering enterprise level berbasis Angular 20 dan REST API backend untuk Pembeli dan Admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

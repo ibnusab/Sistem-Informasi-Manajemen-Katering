@@ -1,0 +1,97 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Laporan Rekapitulasi & Ekspor Data</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Laporan Keuangan Penjualan, Pendapatan Bersih, dan Rekapitulasi Pesanan Katering</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button (click)="exportPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+          <mat-icon class="text-base">picture_as_pdf</mat-icon>
+          <span>Ekspor PDF</span>
+        </button>
+
+        <button (click)="exportExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+          <mat-icon class="text-base">table_view</mat-icon>
+          <span>Ekspor Excel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200 grid sm:grid-cols-3 gap-4 text-xs font-bold">
+      <div>
+        <span class="block text-slate-500 mb-1">Jenis Laporan</span>
+        <select [ngModel]="reportType()" (ngModelChange)="reportType.set($event)" class="w-full p-2.5 rounded-xl border border-slate-300 outline-none">
+          <option value="sales">Laporan Penjualan Katering</option>
+          <option value="revenue">Laporan Pendapatan Bersih</option>
+          <option value="orders">Laporan Rekap Pesanan</option>
+        </select>
+      </div>
+
+      <div>
+        <span class="block text-slate-500 mb-1">Tanggal Mulai</span>
+        <input type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)" class="w-full p-2.5 rounded-xl border border-slate-300 outline-none">
+      </div>
+
+      <div>
+        <span class="block text-slate-500 mb-1">Tanggal Akhir</span>
+        <input type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" class="w-full p-2.5 rounded-xl border border-slate-300 outline-none">
+      </div>
+    </div>
+
+    <!-- KPIs Summary -->
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <span class="text-xs font-bold text-slate-400 block uppercase">Total Omset Pendapatan</span>
+        <span class="text-2xl font-extrabold text-orange-600 block mt-1">Rp {{ totalRevenueReport() | number:'1.0-0' }}</span>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <span class="text-xs font-bold text-slate-400 block uppercase">Total Porsi Terjual</span>
+        <span class="text-2xl font-extrabold text-slate-900 block mt-1">{{ totalPortionsSold() }} Porsi</span>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <span class="text-xs font-bold text-slate-400 block uppercase">Total Transaksi Sukses</span>
+        <span class="text-2xl font-extrabold text-emerald-600 block mt-1">{{ filteredOrdersForReport().length }} Transaksi</span>
+      </div>
+    </div>
+
+    <!-- Report Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+              <th class="p-4">Invoice</th>
+              <th class="p-4">Nama Pemesan</th>
+              <th class="p-4">Tanggal Kirim</th>
+              <th class="p-4">Total Pembayaran</th>
+              <th class="p-4">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800">
+            @for (o of filteredOrdersForReport(); track o.id) {
+              <tr class="hover:bg-slate-50 transition">
+                <td class="p-4 font-bold font-mono text-orange-600">{{ o.invoice }}</td>
+                <td class="p-4 font-bold text-slate-900">{{ o.user?.name }}</td>
+                <td class="p-4">{{ o.delivery_date }}</td>
+                <td class="p-4 font-extrabold text-slate-900">Rp {{ o.total | number:'1.0-0' }}</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    {{ o.status }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

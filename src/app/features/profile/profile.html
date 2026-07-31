@@ -1,0 +1,45 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex items-center gap-4">
+      <div class="w-16 h-16 rounded-full bg-slate-900 text-white font-extrabold text-xl flex items-center justify-center">
+        {{ authService.currentUser()?.name?.charAt(0) }}
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">{{ authService.currentUser()?.name }}</h1>
+        <span class="text-xs font-bold text-orange-600 uppercase bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+          Role: {{ authService.currentUser()?.role }}
+        </span>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+      <h2 class="text-lg font-bold text-slate-900 pb-3 border-b border-slate-100 mb-6">Pengaturan Profil & Akun</h2>
+
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="space-y-4 text-xs">
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Nama Lengkap</span>
+          <input type="text" formControlName="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none">
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Email</span>
+          <input type="email" formControlName="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none">
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Nomor HP / WhatsApp</span>
+          <input type="text" formControlName="phone" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none">
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Alamat Utama Pengiriman Katering</span>
+          <textarea formControlName="address" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="py-3 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-md transition">
+          Simpan Perubahan
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

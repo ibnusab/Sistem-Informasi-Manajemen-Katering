@@ -1,0 +1,400 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- Header -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200"
+    >
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">
+          Kelola Data User / Pelanggan
+        </h1>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Kelola hak akses pengguna, profil pelanggan, dan riwayat transaksi
+          katering
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+      >
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            placeholder="Cari nama, email, hp..."
+            class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none"
+          />
+          <mat-icon class="absolute left-3 top-3 text-slate-400 text-base"
+            >search</mat-icon
+          >
+        </div>
+
+        <button
+          (click)="openAddModal()"
+          class="py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md shadow-orange-600/20 transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <mat-icon class="text-base">person_add</mat-icon>
+          <span>Tambah User Baru</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div
+      class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr
+              class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200"
+            >
+              <th class="p-4">Pengguna / Email</th>
+              <th class="p-4">Hak Akses (Role)</th>
+              <th class="p-4">Password</th>
+              <th class="p-4">Kontak / HP</th>
+              <th class="p-4">Alamat Pengiriman Utama</th>
+              <th class="p-4">Total Order</th>
+              <th class="p-4 text-center">Aksi Management</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800">
+            @for (c of filteredCustomers(); track c.id) {
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-4">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs shadow-xs"
+                  >
+                    {{ c.name.charAt(0) }}
+                  </div>
+                  <div>
+                    <span class="font-bold text-sm text-slate-900 block"
+                      >{{ c.name }}</span
+                    >
+                    <span class="text-slate-500 text-[11px] font-normal"
+                      >{{ c.email }}</span
+                    >
+                  </div>
+                </div>
+              </td>
+              <td class="p-4 font-bold">
+                <span
+                  [class]="c.role === 'admin' ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'"
+                  class="px-2.5 py-1 rounded-full text-[10px] uppercase font-bold border"
+                >
+                  {{ c.role }}
+                </span>
+              </td>
+              <td class="p-4 font-mono text-xs">
+                <div
+                  class="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200"
+                >
+                  <span class="text-slate-800 font-semibold"
+                    >{{ isPasswordVisible(c.id) ? (c.password || '123456') :
+                    '••••••••' }}</span
+                  >
+                  <button
+                    type="button"
+                    (click)="togglePasswordVisibility(c.id)"
+                    [title]="isPasswordVisible(c.id) ? 'Sembunyikan' : 'Tampilkan Password'"
+                    class="text-slate-400 hover:text-slate-700 transition flex items-center"
+                  >
+                    <mat-icon class="text-sm"
+                      >{{ isPasswordVisible(c.id) ? 'visibility_off' :
+                      'visibility' }}</mat-icon
+                    >
+                  </button>
+                </div>
+              </td>
+              <td class="p-4 font-semibold text-slate-700">
+                {{ c.phone || '-' }}
+              </td>
+              <td class="p-4 text-slate-600 max-w-xs truncate">
+                {{ c.address || '-' }}
+              </td>
+              <td class="p-4 font-bold text-orange-600">
+                {{ getCustomerOrders(c.id).length }} Transaksi
+              </td>
+              <td class="p-4 text-center">
+                <div class="inline-flex items-center gap-1.5">
+                  <button
+                    (click)="selectedCustomer.set(c)"
+                    title="Lihat Detail Pesanan"
+                    class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+                  >
+                    <mat-icon class="text-base">visibility</mat-icon>
+                  </button>
+                  <button
+                    (click)="openEditModal(c)"
+                    title="Edit User"
+                    class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 transition"
+                  >
+                    <mat-icon class="text-base">edit</mat-icon>
+                  </button>
+                  <button
+                    (click)="deleteUser(c)"
+                    title="Hapus User"
+                    class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition"
+                  >
+                    <mat-icon class="text-base">delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Customer Detail Modal -->
+@if (selectedCustomer(); as cust) {
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+>
+  <div
+    class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6"
+  >
+    <div
+      class="flex items-center justify-between pb-3 border-b border-slate-100"
+    >
+      <div>
+        <span class="text-xs font-bold text-orange-600 uppercase"
+          >Riwayat & Profil User</span
+        >
+        <h2 class="text-xl font-bold text-slate-900">{{ cust.name }}</h2>
+      </div>
+      <button
+        (click)="selectedCustomer.set(null)"
+        class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div
+      class="space-y-2 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200"
+    >
+      <div>
+        <span class="font-bold text-slate-400 uppercase block">Email:</span>
+        <span class="font-bold text-slate-900">{{ cust.email }}</span>
+      </div>
+      <div>
+        <span class="font-bold text-slate-400 uppercase block">Password:</span>
+        <span
+          class="font-mono font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200 inline-block"
+          >{{ cust.password || '123456' }}</span
+        >
+      </div>
+      <div>
+        <span class="font-bold text-slate-400 uppercase block"
+          >Role Hak Akses:</span
+        >
+        <span class="font-bold text-orange-600 uppercase">{{ cust.role }}</span>
+      </div>
+      <div>
+        <span class="font-bold text-slate-400 uppercase block">Nomor HP:</span>
+        <span class="font-bold text-slate-900">{{ cust.phone }}</span>
+      </div>
+      <div>
+        <span class="font-bold text-slate-400 uppercase block"
+          >Alamat Utama:</span
+        >
+        <span class="text-slate-800">{{ cust.address }}</span>
+      </div>
+    </div>
+
+    <div>
+      <h4
+        class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-2"
+      >
+        Riwayat Pesanan Pengguna Ini
+      </h4>
+      <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
+        @for (ord of getCustomerOrders(cust.id); track ord.id) {
+        <div
+          class="p-3 bg-slate-50 border rounded-xl flex justify-between items-center text-xs"
+        >
+          <div>
+            <span class="font-bold text-orange-600 block"
+              >{{ ord.invoice }}</span
+            >
+            <span class="text-[10px] text-slate-500">{{ ord.created_at }}</span>
+          </div>
+          <div class="text-right">
+            <span class="font-bold text-slate-900 block"
+              >Rp {{ ord.total | number:'1.0-0' }}</span
+            >
+            <span class="text-[10px] font-bold text-emerald-600"
+              >{{ ord.status }}</span
+            >
+          </div>
+        </div>
+        } @empty {
+        <p class="text-xs text-slate-400 italic py-2">
+          Belum ada riwayat transaksi pesanan.
+        </p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+<!-- Add / Edit User Modal -->
+@if (showUserModal()) {
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+>
+  <div
+    class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6"
+  >
+    <div
+      class="flex items-center justify-between pb-3 border-b border-slate-100"
+    >
+      <h2 class="text-xl font-bold text-slate-900">
+        {{ editingUser() ? 'Edit Data Pengguna' : 'Tambah Pengguna Baru' }}
+      </h2>
+      <button
+        (click)="showUserModal.set(false)"
+        class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form
+      [formGroup]="userForm"
+      (ngSubmit)="saveUser()"
+      class="space-y-4 text-xs"
+    >
+      <div>
+        <label
+          for="userNameInput"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Nama Lengkap</label
+        >
+        <input
+          id="userNameInput"
+          type="text"
+          formControlName="name"
+          placeholder="Masukkan nama..."
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          for="userEmailInput"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Email</label
+        >
+        <input
+          id="userEmailInput"
+          type="email"
+          formControlName="email"
+          placeholder="user@gmail.com"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          for="userPasswordInput"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Password</label
+        >
+        <div class="relative">
+          <input
+            id="userPasswordInput"
+            [type]="showModalPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Password akun..."
+            class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 font-semibold text-slate-900 font-mono outline-none"
+          />
+          <button
+            type="button"
+            (click)="showModalPassword.set(!showModalPassword())"
+            [title]="showModalPassword() ? 'Sembunyikan' : 'Tampilkan'"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition p-1 flex items-center justify-center"
+          >
+            <mat-icon class="text-lg"
+              >{{ showModalPassword() ? 'visibility_off' : 'visibility'
+              }}</mat-icon
+            >
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label
+          for="userRoleSelect"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Hak Akses (Role)</label
+        >
+        <select
+          id="userRoleSelect"
+          formControlName="role"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none bg-white"
+        >
+          <option value="pembeli">Pembeli (Customer)</option>
+          <option value="admin">Administrator (Admin)</option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          for="userPhoneInput"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Nomor HP / WhatsApp</label
+        >
+        <input
+          id="userPhoneInput"
+          type="text"
+          formControlName="phone"
+          placeholder="081234567890"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          for="userAddressInput"
+          class="block font-bold text-slate-700 uppercase mb-1"
+          >Alamat Utama Pengiriman</label
+        >
+        <textarea
+          id="userAddressInput"
+          formControlName="address"
+          rows="3"
+          placeholder="Alamat lengkap..."
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-900 outline-none"
+        ></textarea>
+      </div>
+
+      <div
+        class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100"
+      >
+        <button
+          type="button"
+          (click)="showUserModal.set(false)"
+          class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          [disabled]="userForm.invalid"
+          class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold shadow-md shadow-orange-600/20 transition"
+        >
+          Simpan Pengguna
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+}

@@ -1,0 +1,131 @@
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    
+    <!-- Brand Logo -->
+    <a routerLink="/" class="flex items-center gap-2.5 group shrink-0">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition">
+        <mat-icon class="text-xl">restaurant</mat-icon>
+      </div>
+      <span class="text-lg font-black tracking-tight text-slate-900 group-hover:text-orange-600 transition hidden sm:inline">SIM Katering</span>
+    </a>
+
+    <!-- Center Icon Floating Pill Bar (Matching the screenshot icon bar) -->
+    <nav class="flex items-center justify-center bg-white border border-slate-200/90 rounded-full px-3 py-1.5 shadow-md shadow-slate-200/50 gap-1 sm:gap-2 max-w-full overflow-x-auto no-scrollbar">
+      
+      <!-- Public / Customer Navigation Icons -->
+      <a routerLink="/" 
+         [routerLinkActiveOptions]="{exact: true}" 
+         routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+         title="Beranda" 
+         class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+        <mat-icon class="text-xl">home</mat-icon>
+      </a>
+
+      <a routerLink="/menu" 
+         routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+         title="Daftar Menu" 
+         class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+        <mat-icon class="text-xl">restaurant_menu</mat-icon>
+      </a>
+
+      @if (authService.isPembeli()) {
+        <a routerLink="/cart" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Keranjang Belanja" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">shopping_bag</mat-icon>
+          @if (cateringService.cartCount() > 0) {
+            <span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+              {{ cateringService.cartCount() }}
+            </span>
+          }
+        </a>
+
+        <a routerLink="/orders" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Pesanan Saya" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">receipt_long</mat-icon>
+        </a>
+      }
+
+      <!-- Admin Navigation Icons -->
+      @if (authService.isAdmin()) {
+        <div class="h-5 w-px bg-slate-200 mx-1 shrink-0"></div>
+
+        <a routerLink="/admin/dashboard" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Dashboard Admin" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">dashboard</mat-icon>
+        </a>
+
+        <a routerLink="/admin/menus" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Master Menu" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">restaurant</mat-icon>
+        </a>
+
+        <a routerLink="/admin/categories" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Kategori Menu" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">category</mat-icon>
+        </a>
+
+        <a routerLink="/admin/customers" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Data User & Pelanggan" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">group</mat-icon>
+        </a>
+
+        <a routerLink="/admin/orders" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Kelola Pesanan" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">list_alt</mat-icon>
+        </a>
+
+        <a routerLink="/admin/payments" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Verifikasi Pembayaran" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">payments</mat-icon>
+        </a>
+
+        <a routerLink="/admin/reports" 
+           routerLinkActive="bg-orange-600 text-white shadow-sm shadow-orange-500/30 scale-105" 
+           title="Laporan Keuangan & Penjualan" 
+           class="w-9 h-9 rounded-full text-slate-600 hover:text-orange-600 hover:bg-slate-100 flex items-center justify-center transition relative shrink-0">
+          <mat-icon class="text-xl">bar_chart</mat-icon>
+        </a>
+      }
+    </nav>
+
+    <!-- User Account Action Icons -->
+    <div class="flex items-center gap-2 shrink-0">
+      @if (authService.currentUser(); as user) {
+        <a routerLink="/profile" 
+           routerLinkActive="ring-2 ring-orange-500"
+           title="Profil Saya ({{ user.name }})" 
+           class="w-9 h-9 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center hover:bg-slate-800 transition shadow-xs">
+          {{ user.name.charAt(0) }}
+        </a>
+
+        <button (click)="logout()" title="Keluar Akun" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center transition">
+          <mat-icon class="text-xl">logout</mat-icon>
+        </button>
+      } @else {
+        <a routerLink="/login" title="Masuk Akun" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+          <mat-icon class="text-xl">login</mat-icon>
+        </a>
+        <a routerLink="/register" title="Daftar Akun Baru" class="hidden sm:flex px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition shadow-xs">
+          Daftar
+        </a>
+      }
+    </div>
+
+  </div>
+</header>

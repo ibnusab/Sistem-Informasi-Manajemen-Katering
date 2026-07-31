@@ -1,0 +1,165 @@
+<div
+  class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"
+>
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="flex justify-center">
+      <div
+        class="w-14 h-14 rounded-2xl bg-linear-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/30"
+      >
+        <mat-icon class="text-3xl">restaurant</mat-icon>
+      </div>
+    </div>
+    <h2 class="mt-4 text-center text-2xl font-extrabold text-slate-900">
+      Masuk Akun SIM Katering
+    </h2>
+    <p class="mt-1 text-center text-xs text-slate-500">
+      Pilih role dan gunakan akun demo untuk masuk langsung
+    </p>
+  </div>
+
+  <div class="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+    <div
+      class="bg-white py-8 px-6 shadow-xl border border-slate-200/80 sm:rounded-2xl sm:px-10"
+    >
+      <!-- Role Selector Tabs -->
+      <div
+        class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-4 text-xs font-bold"
+      >
+        <button
+          type="button"
+          (click)="setPresetRole('pembeli')"
+          [class]="selectedRole === 'pembeli' ? 'bg-orange-600 text-white shadow' : 'text-slate-600 hover:text-slate-900'"
+          class="py-2.5 rounded-lg transition flex items-center justify-center gap-1.5"
+        >
+          <mat-icon class="text-base">shopping_bag</mat-icon>
+          <span>Role Pembeli</span>
+        </button>
+        <button
+          type="button"
+          (click)="setPresetRole('admin')"
+          [class]="selectedRole === 'admin' ? 'bg-slate-900 text-white shadow' : 'text-slate-600 hover:text-slate-900'"
+          class="py-2.5 rounded-lg transition flex items-center justify-center gap-1.5"
+        >
+          <mat-icon class="text-base">admin_panel_settings</mat-icon>
+          <span>Role Admin</span>
+        </button>
+      </div>
+
+      <!-- Quick Preset Account Buttons -->
+      <div class="mb-6 p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
+        <p
+          class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2"
+        >
+          Pilih Akun Demo:
+        </p>
+        <div class="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            (click)="setPresetUser('budi@gmail.com', 'pembeli')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-orange-500 hover:text-orange-600 text-slate-700 transition"
+          >
+            Budi (budi@gmail.com)
+          </button>
+          <button
+            type="button"
+            (click)="setPresetUser('siti@gmail.com', 'pembeli')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-orange-500 hover:text-orange-600 text-slate-700 transition"
+          >
+            Siti (siti@gmail.com)
+          </button>
+          <button
+            type="button"
+            (click)="setPresetUser('hendra@gmail.com', 'pembeli')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-orange-500 hover:text-orange-600 text-slate-700 transition"
+          >
+            Hendra (hendra@gmail.com)
+          </button>
+          <button
+            type="button"
+            (click)="setPresetUser('admin@katering.com', 'admin')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+          >
+            Admin Utama
+          </button>
+        </div>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+        <div>
+          <span
+            class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1"
+            >Email</span
+          >
+          <input
+            type="email"
+            formControlName="email"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-sm text-slate-900 outline-none transition"
+            placeholder="Masukkan alamat email"
+          />
+          @if (loginForm.get('email')?.touched &&
+          loginForm.get('email')?.invalid) {
+          <span class="text-xs text-rose-600 font-semibold mt-1 block"
+            >Email tidak valid</span
+          >
+          }
+        </div>
+
+        <div>
+          <span
+            class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1"
+            >Password</span
+          >
+          <div class="relative">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-sm text-slate-900 outline-none transition"
+              placeholder="Masukkan password"
+            />
+            <button
+              type="button"
+              (click)="toggleShowPassword()"
+              [title]="showPassword ? 'Sembunyikan Password' : 'Tampilkan Password'"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition p-1 flex items-center justify-center"
+            >
+              <mat-icon class="text-xl"
+                >{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon
+              >
+            </button>
+          </div>
+          @if (loginForm.get('password')?.touched &&
+          loginForm.get('password')?.invalid) {
+          <span class="text-xs text-rose-600 font-semibold mt-1 block"
+            >Password minimal 6 karakter</span
+          >
+          }
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm bg-orange-600 hover:bg-orange-700 disabled:opacity-50 shadow-md shadow-orange-600/20 transition flex items-center justify-center gap-2"
+        >
+          @if (isLoading) {
+          <mat-icon class="animate-spin text-lg">sync</mat-icon>
+          <span>Memproses...</span>
+          } @else {
+          <span>Masuk Sekarang</span>
+          <mat-icon class="text-lg">arrow_forward</mat-icon>
+          }
+        </button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-slate-100 text-center">
+        <p class="text-xs text-slate-500">
+          Belum punya akun katering?
+          <a
+            routerLink="/register"
+            class="font-bold text-orange-600 hover:underline"
+            >Daftar Akun Baru</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

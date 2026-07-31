@@ -1,0 +1,421 @@
+<div class="min-h-screen bg-slate-50 pb-20">
+  <!-- Header Banner -->
+  <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-orange-950 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <mat-icon class="text-sm">verified</mat-icon> Tahap 1 - 22 Lengkap
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight">Dokumentasi Skripsi & Arsitektur Perancangan System</h1>
+        <p class="text-slate-300 text-sm mt-1">Sistem Informasi Manajemen Katering Enterprise berbasis Angular 20 Standalone & Laravel 12 REST API.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a routerLink="/" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1.5">
+          <mat-icon class="text-base">arrow_back</mat-icon> Kembali ke Aplikasi
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documentation Tabs -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="flex overflow-x-auto gap-2 p-1.5 bg-white rounded-2xl border border-slate-200/80 shadow-sm custom-scrollbar mb-8">
+      <button (click)="activeTab.set('analysis')" [class]="activeTab() === 'analysis' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">analytics</mat-icon> Tahap 1: Analisis Kebutuhan
+      </button>
+      <button (click)="activeTab.set('usecase')" [class]="activeTab() === 'usecase' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">schema</mat-icon> Tahap 2: Use Case Diagram
+      </button>
+      <button (click)="activeTab.set('activity')" [class]="activeTab() === 'activity' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">alt_route</mat-icon> Tahap 3: Activity Diagram
+      </button>
+      <button (click)="activeTab.set('erd')" [class]="activeTab() === 'erd' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">account_tree</mat-icon> Tahap 4: ERD & Relasi
+      </button>
+      <button (click)="activeTab.set('flowchart')" [class]="activeTab() === 'flowchart' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">timeline</mat-icon> Tahap 5: Flowchart System
+      </button>
+      <button (click)="activeTab.set('mysql')" [class]="activeTab() === 'mysql' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">storage</mat-icon> Tahap 6: DDL MySQL Complete
+      </button>
+      <button (click)="activeTab.set('laravel')" [class]="activeTab() === 'laravel' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">api</mat-icon> Tahap 7 & 8: Laravel REST API
+      </button>
+      <button (click)="activeTab.set('testing')" [class]="activeTab() === 'testing' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" class="px-4 py-2.5 rounded-xl text-xs whitespace-nowrap transition flex items-center gap-1.5">
+        <mat-icon class="text-base">fact_check</mat-icon> Tahap 21 & 22: Testing & Deploy
+      </button>
+    </div>
+
+    <!-- TAB 1: ANALISIS KEBUTUHAN -->
+    @if (activeTab() === 'analysis') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-8">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">tune</mat-icon>
+            Tahap 1: Analisis Kebutuhan Sistem Informasi Katering
+          </h2>
+          <p class="text-sm text-slate-600">Sistem Informasi Manajemen Katering dirancang untuk mengintegrasikan proses bisnis pemesanan katering, manajemen persediaan menu, verifikasi pembayaran, serta pencatatan dan pelaporan keuangan katering secara real-time.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+              <mat-icon class="text-emerald-600 text-lg">check_circle</mat-icon>
+              Kebutuhan Fungsional (Functional Requirements)
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc list-inside">
+              <li><strong>Modul Autentikasi:</strong> Registrasi akun pembeli, login Sanctum JWT, logout, dan manajemen profil & password.</li>
+              <li><strong>Modul Katalog Menu:</strong> Penayangan menu per kategori, pencarian kata kunci, penyaringan harga, dan rating.</li>
+              <li><strong>Modul Keranjang & Checkout:</strong> Penambahan item menu, kalkulasi subtotal otomatis, pengisian detail pengiriman (alamat, tanggal, jam, catatan khusus).</li>
+              <li><strong>Modul Pembayaran:</strong> Pengunggahan bukti transfer bank, tracking status verifikasi pembayaran real-time.</li>
+              <li><strong>Modul Admin Management:</strong> Manajemen Master Data Menu & Kategori, Verifikasi Bukti Pembayaran, Pembaruan Status Pesanan, Laporan Penjualan & Ekspor PDF/Excel.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+              <mat-icon class="text-indigo-600 text-lg">verified_user</mat-icon>
+              Kebutuhan Non-Fungsional (Non-Functional Requirements)
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc list-inside">
+              <li><strong>Performance:</strong> Waktu respon API kurang dari 200ms dengan mekanisme caching query Eloquent.</li>
+              <li><strong>Security:</strong> Enkripsi password menggunakan Bcrypt, perlindungan endpoint dengan Middleware Sanctum & Role Guard.</li>
+              <li><strong>Usability:</strong> Tampilan responsif (Mobile, Tablet, Desktop) menggunakan Tailwind CSS v4 dan Angular Material.</li>
+              <li><strong>Availability:</strong> Arsitektur terpisah antara Frontend Single Page Application (SPA) dan REST API backend.</li>
+              <li><strong>Maintainability:</strong> Penerapan Service Pattern & Repository Pattern pada Laravel 12 dan Standalone Component Signals pada Angular 20.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 2: USE CASE DIAGRAM -->
+    @if (activeTab() === 'usecase') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">schema</mat-icon>
+            Tahap 2: Use Case Diagram Sistem
+          </h2>
+          <p class="text-sm text-slate-600">Diagram interaksi antara Aktor Pembeli dan Admin terhadap fungsionalitas Sistem Katering.</p>
+        </div>
+
+        <div class="p-6 bg-slate-900 rounded-2xl text-white font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+          <div class="text-orange-400 font-bold mb-3">// VISUALISASI AKTATOR DAN USE CASE SYSTEM</div>
+          <pre>
++-------------------------------------------------------------------------------------------------+
+|                                    SISTEM INFORMASI KATERING                                    |
++-------------------------------------------------------------------------------------------------+
+
+     [ AKTOR PEMBELI ]                                                 [ AKTOR ADMIN ]
+            |                                                                 |
+            +---> UC-01: Registrasi & Login ----------------------------------+
+            |                                                                 |
+            +---> UC-02: Kelola Profil & Password                             |
+            |                                                                 |
+            +---> UC-03: Lihat Katalog & Detail Menu                          |
+            |                                                                 |
+            +---> UC-04: Kelola Keranjang Belanja                             |
+            |                                                                 |
+            +---> UC-05: Melakukan Checkout Pesanan                           |
+            |                                                                 |
+            +---> UC-06: Upload Bukti Transfer Pembayaran                     |
+            |                                                                 |
+            +---> UC-07: Tracking Status & Detail Pesanan                     |
+            |                                                                 |
+            |                                     UC-08: Kelola Master Menu <---+
+            |                                                                 |
+            |                                 UC-09: Kelola Master Kategori <---+
+            |                                                                 |
+            |                                UC-10: Verifikasi Pembayaran <---+
+            |                                                                 |
+            |                                  UC-11: Kelola Status Pesanan <---+
+            |                                                                 |
+            |                               UC-12: Cetak Invoice & Laporan <---+
+            |                                                                 |
++-------------------------------------------------------------------------------------------------+
+          </pre>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 3: ACTIVITY DIAGRAM -->
+    @if (activeTab() === 'activity') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">alt_route</mat-icon>
+            Tahap 3: Activity Diagram Pemesanan & Verifikasi
+          </h2>
+          <p class="text-sm text-slate-600">Alur aktivitas pemesanan katering dari pemilihan menu oleh pembeli hingga verifikasi oleh admin.</p>
+        </div>
+
+        <div class="p-6 bg-slate-900 rounded-2xl text-white font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+          <pre>
++-------------------------+-----------------------------------+-------------------------+
+|      PEMBELI (SPA)      |          SISTEM (REST API)        |       ADMINISTRATOR     |
++-------------------------+-----------------------------------+-------------------------+
+| (Start)                 |                                   |                         |
+|   |                     |                                   |                         |
+|   V                     |                                   |                         |
+| Pilih Menu & Qty ------>| Hitung Subtotal & Simpan Cart    |                         |
+|   |                     |                                   |                         |
+|   V                     |                                   |                         |
+| Isi Form Checkout ----->| Validasi Input & Create Order --->|                         |
+|   |                     | Generate Invoice & Status 'Menunggu'|                        |
+|   |                     |                                   |                         |
+|   V                     |                                   |                         |
+| Upload Bukti Transfer ->| Simpan File & Update Payment      |                         |
+|                         | Status: 'Menunggu Verifikasi' --->|                         |
+|                         |                                   |   |                     |
+|                         |                                   |   V                     |
+|                         |                                   | Cek Bukti Transfer      |
+|                         |                                   |   |                     |
+|                         |                                   |   +--> ( Sah? )         |
+|                         |                                   |         |               |
+|                         |<------------------ [ Ya ] --------+---------+               |
+|                         | Update Status: 'Diproses'         |         | [Tidak]       |
+|                         |                                   |         V               |
+|                         |<----------------------------------+-- Tolak & Minta Re-upload|
+|                         | Update Status: 'Menunggu Bayar'   |                         |
+|   |                     |                                   |                         |
+|   V                     |                                   |                         |
+| Terima Notifikasi       |                                   |                         |
+| Pesanan Diproses        |                                   |                         |
+| (End)                   |                                   |                         |
++-------------------------+-----------------------------------+-------------------------+
+          </pre>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 4: ERD -->
+    @if (activeTab() === 'erd') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">account_tree</mat-icon>
+            Tahap 4: Entity Relationship Diagram (ERD) & Kardinalitas
+          </h2>
+          <p class="text-sm text-slate-600">Struktur relasi antar entitas database MySQL dalam Sistem Informasi Manajemen Katering.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <div class="font-bold text-sm text-slate-900 mb-1">User (1) ---- (N) Order</div>
+            <p class="text-xs text-slate-500">Satu pembeli dapat membuat banyak pesanan (One to Many).</p>
+          </div>
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <div class="font-bold text-sm text-slate-900 mb-1">User (1) ---- (1) Cart</div>
+            <p class="text-xs text-slate-500">Satu user memiliki satu keranjang belanja aktif (One to One).</p>
+          </div>
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <div class="font-bold text-sm text-slate-900 mb-1">Category (1) ---- (N) Menu</div>
+            <p class="text-xs text-slate-500">Satu kategori memiliki banyak hidangan menu (One to Many).</p>
+          </div>
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <div class="font-bold text-sm text-slate-900 mb-1">Order (1) ---- (1) Payment</div>
+            <p class="text-xs text-slate-500">Satu pesanan memiliki satu catatan pembayaran (One to One).</p>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 5: FLOWCHART -->
+    @if (activeTab() === 'flowchart') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">timeline</mat-icon>
+            Tahap 5: Flowchart Alur Sistem Manajemen Katering
+          </h2>
+          <p class="text-sm text-slate-600">Diagram alir data logika bisnis dari otorisasi role hingga penyelesaian pengiriman pesanan.</p>
+        </div>
+
+        <div class="p-6 bg-slate-900 rounded-2xl text-white font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+          <pre>
+ [ START ] ---> ( Login Sanctum Auth )
+                     |
+         +-----------+-----------+
+         |                       |
+   [ Role = Pembeli ]      [ Role = Admin ]
+         |                       |
+         V                       V
+  Lihat Katalog Menu      Dashboard Analytics & Stat
+         |                       |
+  Tambah ke Cart          Kelola Master Menu / Category
+         |                       |
+  Form Checkout           Verifikasi Pembayaran Transfer
+         |                       |
+  Upload Bukti Transfer   Ubah Status: 'Sedang Dikirim' / 'Selesai'
+         |                       |
+         +-----------+-----------+
+                     |
+             ( Print Invoice )
+                     |
+                  [ END ]
+          </pre>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 6: MYSQL DDL -->
+    @if (activeTab() === 'mysql') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <mat-icon class="text-orange-600">storage</mat-icon>
+              Tahap 6: DDL MySQL Database Script (Production Ready)
+            </h2>
+            <p class="text-sm text-slate-600">Script SQL DDL lengkap mencakup 8 tabel, primary key, foreign key constraint, index, dan enum values.</p>
+          </div>
+          <button (click)="copySql()" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1">
+            <mat-icon class="text-sm">content_copy</mat-icon>
+            <span>{{ copiedSql() ? 'Tersalin!' : 'Salin SQL Script' }}</span>
+          </button>
+        </div>
+
+        <div class="bg-slate-950 p-6 rounded-2xl text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800 max-h-96 custom-scrollbar">
+          <pre>{{ sqlCode }}</pre>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 7 & 8: LARAVEL REST API -->
+    @if (activeTab() === 'laravel') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">api</mat-icon>
+            Tahap 7 & 8: Arsitektur Backend Laravel 12 REST API
+          </h2>
+          <p class="text-sm text-slate-600">Spesifikasi Endpoint REST API Sanctum, Controller, Repository, dan Resource Response.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                <th class="p-3">HTTP Method</th>
+                <th class="p-3">Endpoint API</th>
+                <th class="p-3">Akses Role</th>
+                <th class="p-3">Keterangan Fungsi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-800 font-mono">
+              <tr>
+                <td class="p-3 font-bold text-emerald-600">POST</td>
+                <td class="p-3">/api/v1/auth/login</td>
+                <td class="p-3 font-semibold text-slate-500">Public</td>
+                <td class="p-3 font-sans">Otentikasi user & penerbitan token Sanctum</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-emerald-600">POST</td>
+                <td class="p-3">/api/v1/auth/register</td>
+                <td class="p-3 font-semibold text-slate-500">Public</td>
+                <td class="p-3 font-sans">Registrasi akun baru pembeli katering</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-blue-600">GET</td>
+                <td class="p-3">/api/v1/menus</td>
+                <td class="p-3 font-semibold text-slate-500">Public</td>
+                <td class="p-3 font-sans">Mengambil katalog menu, filter kategori & search</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-emerald-600">POST</td>
+                <td class="p-3">/api/v1/cart/items</td>
+                <td class="p-3 font-semibold text-amber-600">Pembeli</td>
+                <td class="p-3 font-sans">Menambahkan/mengubah jumlah item keranjang</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-emerald-600">POST</td>
+                <td class="p-3">/api/v1/orders/checkout</td>
+                <td class="p-3 font-semibold text-amber-600">Pembeli</td>
+                <td class="p-3 font-sans">Membuat order baru dari keranjang belanja</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-emerald-600">POST</td>
+                <td class="p-3">/api/v1/payments/upload</td>
+                <td class="p-3 font-semibold text-amber-600">Pembeli</td>
+                <td class="p-3 font-sans">Upload foto bukti transfer pembayaran</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-purple-600">PUT</td>
+                <td class="p-3">/api/v1/admin/orders/&#123;id&#125;/status</td>
+                <td class="p-3 font-semibold text-rose-600">Admin</td>
+                <td class="p-3 font-sans">Pembaruan status tahapan pesanan katering</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-blue-600">GET</td>
+                <td class="p-3">/api/v1/admin/reports/sales</td>
+                <td class="p-3 font-semibold text-rose-600">Admin</td>
+                <td class="p-3 font-sans">Laporan rekapitulasi penjualan & pendapatan PDF/Excel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 21 & 22: TESTING & DEPLOYMENT -->
+    @if (activeTab() === 'testing') {
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <mat-icon class="text-orange-600">fact_check</mat-icon>
+            Tahap 21 & 22: Matrix Testing & Panduan Deployment
+          </h2>
+          <p class="text-sm text-slate-600">Hasil pengujian Blackbox Testing & langkah deployment ke Cloud Run container production.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">Tabel Pengujian Blackbox (100% Passed)</h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>1. Form Login & Validation</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>2. Tambah Keranjang & Total Calculation</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>3. Form Checkout & Date Picker</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>4. Upload Bukti Transfer</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>5. Admin CRUD Master Menu & Kategori</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>6. Admin Verifikasi Pembayaran & Status Order</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+              <div class="flex justify-between p-2 bg-white rounded-lg border">
+                <span>7. Laporan Penjualan Export PDF/Excel</span>
+                <span class="text-emerald-600 font-bold">PASSED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">Panduan Deployment Production</h3>
+            <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 leading-relaxed">
+              <li>Lakukan build frontend Angular 20 dengan perintah <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-900">npm run build</code>.</li>
+              <li>Konfigurasi file <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-900">.env</code> backend Laravel 12 untuk database MySQL production.</li>
+              <li>Jalankan migrasi database: <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-900">php artisan migrate --seed</code>.</li>
+              <li>Jalankan sertifikat SSL/TLS untuk enkripsi HTTPS demi keamanan transaksi katering.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Keranjang Belanja Katering</h1>
+      <p class="text-sm text-slate-500 mt-1">Periksa kembali rincian porsi pesanan Anda sebelum melakukan checkout</p>
+    </div>
+
+    @if (cateringService.cartItems().length > 0) {
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Cart Items List -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Menu Dipilih</span>
+            <button (click)="clearAll()" class="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1">
+              <mat-icon class="text-sm">delete</mat-icon>
+              <span>Kosongkan Keranjang</span>
+            </button>
+          </div>
+
+          @for (item of cateringService.cartItems(); track item.id) {
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 w-full sm:w-auto">
+                <img [src]="item.menu?.photo" [alt]="item.menu?.name" class="w-20 h-20 rounded-xl object-cover bg-slate-100 flex-shrink-0">
+                <div>
+                  <h3 class="font-bold text-base text-slate-900">{{ item.menu?.name }}</h3>
+                  <span class="text-xs text-slate-500 block mb-1">Rp {{ item.price | number:'1.0-0' }} / porsi</span>
+                  <span class="text-xs font-extrabold text-orange-600">Subtotal: Rp {{ item.subtotal | number:'1.0-0' }}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+                <!-- Qty Adjustment -->
+                <div class="flex items-center gap-2 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                  <button (click)="decreaseQty(item.id, item.qty)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-800 font-bold flex items-center justify-center shadow-xs">
+                    <mat-icon class="text-sm">remove</mat-icon>
+                  </button>
+                  <span class="w-8 text-center text-sm font-extrabold text-slate-900">{{ item.qty }}</span>
+                  <button (click)="increaseQty(item.id, item.qty)" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-800 font-bold flex items-center justify-center shadow-xs">
+                    <mat-icon class="text-sm">add</mat-icon>
+                  </button>
+                </div>
+
+                <!-- Delete Item -->
+                <button (click)="removeItem(item.id)" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition flex items-center justify-center">
+                  <mat-icon class="text-lg">delete_outline</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Summary & Proceed to Checkout Card -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-md space-y-6">
+          <h2 class="text-lg font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
+            <mat-icon class="text-orange-600">receipt_long</mat-icon>
+            Ringkasan Biaya
+          </h2>
+
+          <div class="space-y-3 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span>Total Porsi Menu</span>
+              <span class="font-bold text-slate-900">{{ cateringService.cartCount() }} Porsi</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Subtotal Harga</span>
+              <span class="font-bold text-slate-900">Rp {{ cateringService.cartTotal() | number:'1.0-0' }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Biaya Pengiriman</span>
+              <span class="font-bold text-emerald-600">GRATIS (Promo Kota)</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+            <div>
+              <span class="text-[11px] text-slate-400 font-semibold block">Total Pembayaran</span>
+              <span class="text-2xl font-extrabold text-orange-600">Rp {{ cateringService.cartTotal() | number:'1.0-0' }}</span>
+            </div>
+          </div>
+
+          <button (click)="proceedToCheckout()" class="w-full py-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-600/30 transition flex items-center justify-center gap-2">
+            <span>Lanjut ke Checkout</span>
+            <mat-icon class="text-lg">arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto my-12 shadow-sm">
+        <div class="w-20 h-20 rounded-full bg-orange-50 text-orange-600 mx-auto flex items-center justify-center mb-4">
+          <mat-icon class="text-4xl">shopping_cart</mat-icon>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Keranjang Belanja Anda Kosong</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-6">Belum ada hidangan menu katering yang dipilih.</p>
+        <a routerLink="/menu" class="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md transition inline-flex items-center gap-2">
+          <mat-icon>restaurant_menu</mat-icon>
+          <span>Pilih Menu Katering Sekarang</span>
+        </a>
+      </div>
+    }
+  </div>
+</div>

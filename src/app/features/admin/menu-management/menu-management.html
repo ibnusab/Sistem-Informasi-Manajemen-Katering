@@ -1,0 +1,151 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Manajemen Master Data Menu</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Kelola hidangan, harga, kategori, foto, dan ketersediaan stok katering</p>
+      </div>
+
+      <button (click)="openAddModal()" class="px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md shadow-orange-600/20 transition flex items-center gap-1.5">
+        <mat-icon class="text-base">add</mat-icon>
+        <span>Tambah Menu Baru</span>
+      </button>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+      <div class="relative w-full sm:w-72">
+        <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" placeholder="Cari nama menu..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none">
+        <mat-icon class="absolute left-3 top-2.5 text-slate-400 text-base">search</mat-icon>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <span class="text-xs font-bold text-slate-500 whitespace-nowrap">Filter Kategori:</span>
+        <select [ngModel]="selectedCatId()" (ngModelChange)="selectedCatId.set($event)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 outline-none">
+          <option value="all">Semua Kategori</option>
+          @for (c of cateringService.categories(); track c.id) {
+            <option [value]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+              <th class="p-4">Foto</th>
+              <th class="p-4">Nama Menu</th>
+              <th class="p-4">Kategori</th>
+              <th class="p-4">Harga / Porsi</th>
+              <th class="p-4">Status</th>
+              <th class="p-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800">
+            @for (m of filteredMenus(); track m.id) {
+              <tr class="hover:bg-slate-50 transition">
+                <td class="p-4">
+                  <img [src]="m.photo" [alt]="m.name" class="w-12 h-12 rounded-xl object-cover border bg-slate-100">
+                </td>
+                <td class="p-4 font-bold">
+                  <span class="text-slate-900 block text-sm">{{ m.name }}</span>
+                  <span class="text-slate-500 text-[11px] line-clamp-1 font-normal">{{ m.description }}</span>
+                </td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-slate-700">
+                    {{ getCategoryName(m.category_id) }}
+                  </span>
+                </td>
+                <td class="p-4 font-extrabold text-orange-600 text-sm">
+                  Rp {{ m.price | number:'1.0-0' }}
+                </td>
+                <td class="p-4">
+                  <span [class]="m.status === 'tersedia' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">
+                    {{ m.status }}
+                  </span>
+                </td>
+                <td class="p-4 text-center">
+                  <div class="flex items-center justify-center gap-2">
+                    <button (click)="openEditModal(m)" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                      <mat-icon class="text-base">edit</mat-icon>
+                    </button>
+                    <button (click)="deleteMenu(m.id)" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition">
+                      <mat-icon class="text-base">delete</mat-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Add/Edit Menu -->
+@if (isModalOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-100 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">
+          {{ editingMenuId() ? 'Edit Menu Katering' : 'Tambah Menu Baru' }}
+        </h2>
+        <button (click)="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <form [formGroup]="menuForm" (ngSubmit)="saveMenu()" class="space-y-4 text-xs">
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Nama Menu</span>
+          <input type="text" formControlName="name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-900 font-semibold" placeholder="Contoh: Nasi Goreng Seafood">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <span class="block font-bold text-slate-700 uppercase mb-1">Kategori</span>
+            <select formControlName="category_id" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none">
+              @for (c of cateringService.categories(); track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div>
+            <span class="block font-bold text-slate-700 uppercase mb-1">Harga (Rp / Porsi)</span>
+            <input type="number" formControlName="price" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-900 font-semibold">
+          </div>
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Deskripsi Lengkap Menu</span>
+          <textarea formControlName="description" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-900"></textarea>
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">URL Foto Unsplash / Gambar</span>
+          <input type="text" formControlName="photo" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none text-slate-900">
+        </div>
+
+        <div>
+          <span class="block font-bold text-slate-700 uppercase mb-1">Status Ketersediaan</span>
+          <select formControlName="status" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none">
+            <option value="tersedia">Tersedia</option>
+            <option value="habis">Habis / Tidak Aktif</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-md transition">
+          Simpan Data Menu
+        </button>
+      </form>
+    </div>
+  </div>
+}

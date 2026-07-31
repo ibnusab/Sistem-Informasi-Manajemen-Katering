@@ -1,0 +1,156 @@
+<div class="min-h-screen bg-slate-50 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Title & Search Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Katalog Menu Katering</h1>
+        <p class="text-sm text-slate-500 mt-1">Pilih sajian berkualitas tinggi untuk berbagai kebutuhan acara Anda</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Search Bar -->
+        <div class="relative w-full sm:w-72">
+          <input 
+            type="text" 
+            [ngModel]="searchQuery()" 
+            (ngModelChange)="searchQuery.set($event)" 
+            placeholder="Cari menu katering..." 
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"
+          >
+          <mat-icon class="absolute left-3 top-3 text-slate-400 text-lg">search</mat-icon>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <select 
+          [ngModel]="sortBy()" 
+          (ngModelChange)="sortBy.set($event)" 
+          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none focus:border-orange-500 transition cursor-pointer"
+        >
+          <option value="popular">Terpopuler</option>
+          <option value="price_low">Harga: Rendah ke Tinggi</option>
+          <option value="price_high">Harga: Tinggi ke Rendah</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex overflow-x-auto gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-sm mb-8 custom-scrollbar">
+      <button 
+        (click)="selectedCategoryId.set('all')" 
+        [class]="selectedCategoryId() === 'all' ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" 
+        class="px-5 py-2.5 rounded-xl text-xs whitespace-nowrap transition"
+      >
+        Semua Kategori
+      </button>
+      @for (cat of cateringService.categories(); track cat.id) {
+        <button 
+          (click)="selectedCategoryId.set(cat.id)" 
+          [class]="selectedCategoryId() === cat.id ? 'bg-orange-600 text-white font-bold' : 'text-slate-600 hover:bg-slate-100 font-semibold'" 
+          class="px-5 py-2.5 rounded-xl text-xs whitespace-nowrap transition"
+        >
+          {{ cat.name }}
+        </button>
+      }
+    </div>
+
+    <!-- Menu Cards Grid -->
+    @if (filteredMenus().length > 0) {
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @for (menu of filteredMenus(); track menu.id) {
+          <button type="button" (click)="openMenuDetail(menu)" class="text-left bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-200 transition duration-300 flex flex-col cursor-pointer group">
+            <div class="relative h-48 bg-slate-100 overflow-hidden">
+              <img [src]="menu.photo" [alt]="menu.name" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 shadow-sm flex items-center gap-1">
+                <mat-icon class="text-amber-500 text-sm">star</mat-icon>
+                <span>{{ menu.rating || 4.8 }}</span>
+              </span>
+              <span [class]="menu.status === 'tersedia' ? 'bg-emerald-500' : 'bg-rose-500'" class="absolute top-3 left-3 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                {{ menu.status }}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 group-hover:text-orange-600 transition mb-1 line-clamp-1">{{ menu.name }}</h3>
+                <p class="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed">{{ menu.description }}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div>
+                  <span class="text-[11px] text-slate-400 block font-semibold">Harga / Porsi</span>
+                  <span class="text-base font-extrabold text-orange-600">Rp {{ menu.price | number:'1.0-0' }}</span>
+                </div>
+                <button (click)="addToCartFromList(menu, $event)" class="px-3.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-600 text-orange-600 hover:text-white font-bold text-xs transition flex items-center gap-1">
+                  <mat-icon class="text-sm">add_shopping_cart</mat-icon>
+                  <span>Pesan</span>
+                </button>
+              </div>
+            </div>
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto my-12">
+        <div class="w-16 h-16 rounded-full bg-orange-50 text-orange-600 mx-auto flex items-center justify-center mb-4">
+          <mat-icon class="text-3xl">search_off</mat-icon>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Menu Tidak Ditemukan</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-4">Coba cari dengan kata kunci lain atau pilih kategori yang berbeda.</p>
+        <button (click)="searchQuery.set(''); selectedCategoryId.set('all')" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">
+          Reset Filter
+        </button>
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- Detail Menu Modal -->
+@if (selectedMenu(); as menu) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all">
+      <div class="relative h-64 bg-slate-100">
+        <img [src]="menu.photo" [alt]="menu.name" class="w-full h-full object-cover">
+        <button (click)="closeMenuDetail()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center transition">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase text-orange-600 tracking-wider">Detail Menu Katering</span>
+          <span class="text-xs font-bold text-amber-600 flex items-center gap-1">
+            <mat-icon class="text-sm">star</mat-icon> {{ menu.rating || 4.8 }} Rating Pelanggan
+          </span>
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900 mb-2">{{ menu.name }}</h2>
+        <p class="text-xs text-slate-600 leading-relaxed mb-6">{{ menu.description }}</p>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between mb-6">
+          <div>
+            <span class="text-[11px] text-slate-400 font-semibold block">Total Harga ({{ orderQty() }} Porsi)</span>
+            <span class="text-xl font-extrabold text-orange-600">Rp {{ (menu.price * orderQty()) | number:'1.0-0' }}</span>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-300">
+            <button (click)="decrementQty()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold flex items-center justify-center">
+              <mat-icon class="text-sm">remove</mat-icon>
+            </button>
+            <span class="w-8 text-center text-sm font-extrabold text-slate-900">{{ orderQty() }}</span>
+            <button (click)="incrementQty()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold flex items-center justify-center">
+              <mat-icon class="text-sm">add</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <button (click)="addToCartFromModal()" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md shadow-orange-600/20 transition flex items-center justify-center gap-2">
+          <mat-icon>add_shopping_cart</mat-icon>
+          <span>Masukkan ke Keranjang Belanja</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}
